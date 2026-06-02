@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NestIESEG — Wireframe Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:    #002F6C;
+  --sky:     #3b8ef8;
+  --mint:    #22c996;
+  --coral:   #ff6b6b;
+  --gold:    #ffb800;
+  --purple:  #7c5cbf;
+  --peach:   #ff9a62;
+  --bg:      #f0f4ff;
+  --surface: #fff;
+  --line:    #dde5f7;
+  --text:    #1a2340;
+  --muted:   #6b7a9e;
+  --r:       16px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #e8edfa;
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* === PAGE HEADER === */
+.page-header {
+  background: linear-gradient(135deg, #002F6C 0%, #1751b7 100%);
+  color: white;
+  padding: 40px 40px 32px;
+}
+.page-header h1 { font-size:34px; font-weight:800; letter-spacing:-.5px; }
+.page-header p { color:rgba(255,255,255,.72); margin-top:8px; font-size:15px; line-height:1.6; max-width:700px; }
+.tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:18px; }
+.tag {
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22);
+  color:white; border-radius:999px; padding:6px 14px; font-size:12px;
+}
+
+/* === SECTION LABEL === */
+.section-label {
+  max-width:1600px; margin:36px auto 16px; padding:0 32px;
+  font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted);
+  display:flex; align-items:center; gap:12px;
+}
+.section-label::after { content:''; flex:1; height:1px; background:var(--line); }
+
+/* === SCREEN GRID === */
+.grid {
+  max-width:1600px; margin:0 auto; padding:0 32px;
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap:28px;
+}
+
+/* === SCREEN CARD === */
+.card {
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(20,40,100,.10);
+  overflow:hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 48px rgba(20,40,100,.16);
+}
+.card-label {
+  padding:14px 18px 0;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.card-label h2 { font-size:15px; font-weight:700; }
+.badge {
+  font-size:11px; padding:4px 10px; border-radius:999px; font-weight:600;
+}
+.card-body { padding:14px 18px 18px; display:flex; justify-content:center; }
+
+/* === PHONE SHELL === */
+.phone {
+  width:252px;
+  aspect-ratio: 9/19.5;
+  background:#1a2340;
+  border-radius:36px;
+  padding:11px;
+  position:relative;
+  box-shadow:
+    0 0 0 1px #2d3b60,
+    0 20px 50px rgba(10,20,60,.35),
+    inset 0 1px 0 rgba(255,255,255,.1);
+}
+.phone::after {
+  content:'';
+  position:absolute; top:9px; left:50%;
+  transform:translateX(-50%);
+  width:80px; height:9px;
+  background:#141e34;
+  border-radius:0 0 10px 10px;
+  z-index:10;
+}
+.screen {
+  background: var(--bg);
+  border-radius: 28px;
+  height:100%;
+  overflow:hidden;
+  display:flex; flex-direction:column;
+  position:relative;
+}
+
+/* === STATUS BAR === */
+.sb {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 14px 2px;
+  font-size:10px; font-weight:600; color:var(--muted);
+  flex-shrink:0;
+}
+
+/* === GENERIC SCROLL AREA === */
+.sc {
+  flex:1; overflow:hidden;
+  display:flex; flex-direction:column;
+  gap:0;
+}
+
+/* === TOP BAR === */
+.tb {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 14px 10px;
+  background:white;
+  border-bottom:1px solid var(--line);
+  flex-shrink:0;
+}
+.tb .brand { font-size:16px; font-weight:800; color:var(--blue); }
+.tb .sub   { font-size:10px; color:var(--muted); margin-top:1px; }
+.ico {
+  width:30px; height:30px; border-radius:10px;
+  background:#f0f4ff; border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:13px;
+}
+
+/* === INNER CONTENT === */
+.inner {
+  flex:1; overflow:hidden;
+  padding:12px 12px;
+  display:flex; flex-direction:column; gap:10px;
+}
+
+/* === GRADIENT HERO === */
+.hero {
+  border-radius:18px;
+  padding:16px 14px;
+  color:white;
+  flex-shrink:0;
+}
+.hero h3 { font-size:15px; font-weight:800; line-height:1.3; }
+.hero p  { font-size:11px; margin-top:5px; opacity:.85; line-height:1.4; }
+
+/* === PILL CHIPS === */
+.chips { display:flex; gap:6px; flex-wrap:wrap; }
+.chip {
+  padding:5px 11px; border-radius:999px; font-size:10px; font-weight:600;
+  background:#f0f4ff; color:var(--muted); border:1px solid var(--line);
+}
+.chip.on { color:white; background:var(--blue); border-color:var(--blue); }
+.chip.mint { background:#e6faf4; color:#0fa575; border-color:#a8ead0; }
+.chip.coral { background:#fff0f0; color:#e04545; border-color:#ffc7c7; }
+.chip.gold { background:#fffae6; color:#c27a00; border-color:#fde58a; }
+.chip.purple { background:#f2eeff; color:#6040a0; border-color:#c9b6f0; }
+
+/* === TILES === */
+.tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.tile {
+  background:white; border:1px solid var(--line); border-radius:16px;
+  padding:11px; display:flex; flex-direction:column; gap:4px; min-height:78px;
+  position:relative; overflow:hidden;
+}
+.tile-emoji { font-size:20px; }
+.tile-name { font-size:11px; font-weight:700; margin-top:2px; }
+.tile-sub  { font-size:10px; color:var(--muted); }
+.tile-dot  {
+  position:absolute; top:8px; right:8px;
+  width:8px; height:8px; border-radius:999px;
+}
+
+/* === LIST ITEMS === */
+.lst { display:flex; flex-direction:column; gap:7px; }
+.li {
+  background:white; border:1px solid var(--line); border-radius:14px;
+  padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.li .li-ico {
+  width:32px; height:32px; border-radius:10px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:14px;
+}
+.li .li-text { flex:1; }
+.li .li-text b { font-size:12px; display:block; }
+.li .li-text small { font-size:10px; color:var(--muted); }
+
+/* === BUTTONS === */
+.btn {
+  border-radius:12px; padding:10px 14px; font-size:12px; font-weight:700;
+  border:1px solid var(--line); background:white; color:var(--text);
+  text-align:center;
+}
+.btn.blue { background:var(--blue); color:white; border-color:var(--blue); }
+.btn.sky  { background:var(--sky);  color:white; border-color:var(--sky);  }
+.btn.mint { background:var(--mint); color:white; border-color:var(--mint); }
+.btn.coral { background:var(--coral); color:white; border-color:var(--coral); }
+.btn.soft  { background:#e9f0ff; color:var(--blue); border-color:#c5d4f8; }
+.btn-row { display:flex; gap:8px; }
+.btn-row .btn { flex:1; }
+
+/* === AVATAR === */
+.av {
+  width:44px; height:44px; border-radius:14px;
+  background:linear-gradient(135deg,#aac8ff,#7c9ff5);
+  flex-shrink:0;
+}
+.av.big {
+  width:64px; height:64px; border-radius:18px;
+}
+.av.coral { background:linear-gradient(135deg,#ffc3c3,#ff8080); }
+.av.mint  { background:linear-gradient(135deg,#a8f0d6,#4dd4a0); }
+
+/* === PROGRESS === */
+.prog { background:#e8edfa; border-radius:999px; height:8px; overflow:hidden; }
+.prog > span { display:block; height:100%; border-radius:999px; }
+
+/* === MAP === */
+.map {
+  background:linear-gradient(135deg,#dce8ff 0%,#c9dbff 100%);
+  border-radius:18px; height:160px; position:relative; overflow:hidden; flex-shrink:0;
+}
+.mline { position:absolute; background:rgba(255,255,255,.8); border-radius:4px; }
+.mpin {
+  position:absolute; border-radius:999px; border:2px solid white;
+  box-shadow:0 4px 10px rgba(0,47,108,.25);
+}
+.mpulse {
+  position:absolute; border-radius:999px; background:rgba(59,142,248,.25);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:.7} 50%{transform:scale(1.6);opacity:0;} }
+
+/* === MESSAGES === */
+.msg-area { display:flex; flex-direction:column; gap:6px; flex:1; }
+.msg {
+  max-width:80%; padding:9px 11px; border-radius:14px; font-size:11px; line-height:1.4;
+  background:white; border:1px solid var(--line);
+}
+.msg.me { align-self:flex-end; background:var(--blue); color:white; border-color:var(--blue); }
+.msg .ts { font-size:9px; opacity:.6; margin-top:4px; }
+
+/* === INPUT === */
+.input-bar {
+  background:white; border:1px solid var(--line); border-radius:14px;
+  padding:10px 12px; font-size:11px; color:var(--muted);
+  display:flex; align-items:center; justify-content:space-between;
+}
+
+/* === CHECKBOX === */
+.cb {
+  width:20px; height:20px; border-radius:7px; border:2px solid #b0bedd;
+  flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:10px;
+}
+.cb.done { background:#e6faf4; border-color:#5dcca0; color:#0fa575; }
+
+/* === BOTTOM NAV === */
+.bnav {
+  background:white; border-top:1px solid var(--line);
+  display:flex; justify-content:space-around; padding:8px 0 10px;
+  flex-shrink:0;
+}
+.bni {
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  font-size:9px; font-weight:600; color:var(--muted);
+}
+.bni.on { color:var(--blue); }
+.bni-ico {
+  width:24px; height:24px; border-radius:8px;
+  background:#f0f4ff; border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:11px;
+}
+.bni.on .bni-ico { background:var(--blue); }
+
+/* === SECTION TITLE === */
+.st { font-size:12px; font-weight:700; color:var(--text); }
+
+/* === PROFILE ROW === */
+.prow { display:flex; align-items:center; gap:10px; }
+.prow .pinfo b { font-size:13px; display:block; }
+.prow .pinfo small { font-size:10px; color:var(--muted); }
+
+/* === NOTIF BADGE === */
+.notif {
+  background:var(--coral); color:white;
+  border-radius:999px; font-size:9px; font-weight:700;
+  padding:2px 6px; margin-left:4px;
+}
+
+/* === CARD SMALL === */
+.scard {
+  background:white; border:1px solid var(--line); border-radius:14px; padding:11px;
+}
+
+/* === SETTINGS ROW === */
+.set-row {
+  background:white; border:1px solid var(--line); border-radius:14px;
+  padding:11px 13px; display:flex; align-items:center; justify-content:space-between;
+  font-size:12px;
+}
+.toggle {
+  width:34px; height:20px; border-radius:999px; background:#5dcca0; position:relative;
+}
+.toggle::after {
+  content:''; position:absolute; right:3px; top:3px;
+  width:14px; height:14px; border-radius:999px; background:white;
+}
+
+/* === FORUM === */
+.fpost {
+  background:white; border:1px solid var(--line); border-radius:14px;
+  padding:11px; display:flex; flex-direction:column; gap:6px;
+}
+.fpost .ftitle { font-size:12px; font-weight:700; line-height:1.3; }
+.fpost .fmeta  { display:flex; gap:6px; align-items:center; }
+
+/* === CITY CARD === */
+.city-card {
+  border-radius:16px; padding:12px; display:flex; gap:10px; align-items:center;
+  border:1px solid var(--line); background:white;
+}
+
+/* === FOOTER === */
+.foot {
+  max-width:1600px; margin:40px auto 0; padding:0 32px;
+  color:var(--muted); font-size:13px; line-height:1.6;
+  border-top:1px solid #dde5f7; padding-top:24px;
+}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>🏡 NestIESEG — Screen-by-Screen Wireframe</h1>
+  <p>A full 18-screen mobile wireframe prototype for the IESEG student integration app, covering all 7 epic areas from onboarding to practical city life. Use this as your Figma build reference.</p>
+  <div class="tags">
+    <div class="tag">18 screens</div>
+    <div class="tag">7 epics covered</div>
+    <div class="tag">IESEG brand blue #002F6C</div>
+    <div class="tag">Mobile-first · 9:19.5 ratio</div>
+    <div class="tag">Auto Layout ready</div>
+  </div>
+</div>
+
+<!-- EPIC 1: Onboarding -->
+<div class="section-label">Epic 1 — Onboarding &amp; Account Setup</div>
+<div class="grid">
+
+  <!-- S1: Splash -->
+  <div class="card">
+    <div class="card-label">
+      <h2>1. Splash / Welcome</h2>
+      <div class="badge" style="background:#e9f0ff;color:#1751b7;">Entry</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen" style="background:linear-gradient(155deg,#002F6C 0%,#1751b7 60%,#3b8ef8 100%);">
+          <div class="sb" style="color:rgba(255,255,255,.7)"><span>9:41</span><span>5G ▮▮▮</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;">
+            <div style="width:82px;height:82px;border-radius:26px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:38px;">🏡</div>
+            <div style="text-align:center;color:white;">
+              <div style="font-size:28px;font-weight:800;letter-spacing:-.5px;">NestIESEG</div>
+              <div style="font-size:11px;opacity:.8;margin-top:6px;line-height:1.5;">Your guide from Day 1 —<br>campus, buddies, and beyond.</div>
+            </div>
+            <div class="chips" style="justify-content:center;">
+              <div class="chip on" style="background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.4);color:white;">🇬🇧 EN</div>
+              <div class="chip" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7);">🇫🇷 FR</div>
+            </div>
+            <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
+              <div class="btn" style="background:white;color:var(--blue);border:none;font-size:13px;">✨ Create account</div>
+              <div class="btn" style="background:rgba(255,255,255,.15);color:white;border-color:rgba(255,255,255,.3);font-size:12px;">Already have an account? Log in</div>
+            </div>
+          </div>
+          <div style="padding:0 16px 16px;text-align:center;font-size:10px;color:rgba(255,255,255,.5);">IESEG School of Management · Paris · Lille</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: Onboarding step 1 -->
+  <div class="card">
+    <div class="card-label">
+      <h2>2. Onboarding — Profile</h2>
+      <div class="badge" style="background:#fff0f0;color:#e04545;">Step 1/3</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>9:42</span><span>99%</span></div>
+          <div class="inner">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-size:13px;font-weight:800;">Set up your profile</div>
+              <div style="display:flex;gap:4px;">
+                <div style="width:24px;height:5px;border-radius:999px;background:var(--blue);"></div>
+                <div style="width:24px;height:5px;border-radius:999px;background:var(--line);"></div>
+                <div style="width:24px;height:5px;border-radius:999px;background:var(--line);"></div>
+              </div>
+            </div>
+            <div class="hero" style="background:linear-gradient(135deg,#ff6b6b,#ff9a62);">
+              <div style="font-size:22px;margin-bottom:6px;">👋</div>
+              <h3>Who are you?</h3>
+              <p>Tell us about yourself so we can personalize your experience at IESEG.</p>
+            </div>
+            <div class="lst">
+              <div class="scard"><div style="font-size:10px;color:var(--muted);margin-bottom:6px;">Full name</div><div style="font-size:12px;font-weight:600;">Yuki Tanaka</div></div>
+              <div class="scard"><div style="font-size:10px;color:var(--muted);margin-bottom:6px;">Program</div><div style="font-size:12px;font-weight:600;">MSc International Business</div></div>
+              <div class="scard"><div style="font-size:10px;color:var(--muted);margin-bottom:6px;">Campus</div><div style="font-size:12px;font-weight:600;">📍 Paris La Défense</div></div>
+            </div>
+            <div class="btn blue">Continue →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3: Onboarding step 2 -->
+  <div class="card">
+    <div class="card-label">
+      <h2>3. Onboarding — Background</h2>
+      <div class="badge" style="background:#fff0f0;color:#e04545;">Step 2/3</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>9:43</span><span>99%</span></div>
+          <div class="inner">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-size:13px;font-weight:800;">Your background</div>
+              <div style="display:flex;gap:4px;">
+                <div style="width:24px;height:5px;border-radius:999px;background:var(--blue);"></div>
+                <div style="width:24px;height:5px;border-radius:999px;background:var(--blue);"></div>
+                <div style="width:24px;height:5px;border-radius:999px;background:var(--line);"></div>
+              </div>
+            </div>
+            <div class="hero" style="background:linear-gradient(135deg,#7c5cbf,#3b8ef8);">
+              <div style="font-size:22px;margin-bottom:6px;">🌍</div>
+              <h3>What's your situation?</h3>
+              <p>We'll show you the resources that matter most to you.</p>
+            </div>
+            <div class="st">I am a…</div>
+            <div class="lst">
+              <div class="li" style="border-color:var(--blue);background:#eef3ff;">
+                <div class="li-ico" style="background:#d9e6ff;">✈️</div>
+                <div class="li-text"><b>International student</b><small>Arriving from abroad</small></div>
+                <div style="width:16px;height:16px;border-radius:999px;background:var(--blue);border:3px solid white;box-shadow:0 0 0 2px var(--blue);"></div>
+              </div>
+              <div class="li">
+                <div class="li-ico" style="background:#fff0e6;">🏠</div>
+                <div class="li-text"><b>Domestic student</b><small>From France, new to IESEG</small></div>
+                <div style="width:16px;height:16px;border-radius:999px;border:2px solid var(--line);"></div>
+              </div>
+              <div class="li">
+                <div class="li-ico" style="background:#f2eeff;">🔄</div>
+                <div class="li-text"><b>Exchange student</b><small>Short-term semester/year</small></div>
+                <div style="width:16px;height:16px;border-radius:999px;border:2px solid var(--line);"></div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <div class="btn">← Back</div>
+              <div class="btn blue">Continue →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4: Welcome complete -->
+  <div class="card">
+    <div class="card-label">
+      <h2>4. You're all set!</h2>
+      <div class="badge" style="background:#e6faf4;color:#0fa575;">Step 3/3</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen" style="background:linear-gradient(160deg,#e6faf4 0%,#f0f4ff 100%);">
+          <div class="sb"><span>9:44</span><span>99%</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;">
+            <div style="font-size:52px;">🎉</div>
+            <div style="text-align:center;">
+              <div style="font-size:18px;font-weight:800;color:var(--blue);">Welcome, Yuki!</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5;">Your profile is ready. We matched you with a buddy and prepared your arrival checklist.</div>
+            </div>
+            <div class="lst" style="width:100%;">
+              <div class="li"><div class="li-ico" style="background:#e6faf4;">✅</div><div class="li-text"><b>Buddy matched</b><small>Amara Diallo · Paris campus</small></div></div>
+              <div class="li"><div class="li-ico" style="background:#fff0e6;">📋</div><div class="li-text"><b>Checklist ready</b><small>10 arrival tasks</small></div></div>
+              <div class="li"><div class="li-ico" style="background:#f2eeff;">🗺️</div><div class="li-text"><b>Campus map loaded</b><small>Paris La Défense</small></div></div>
+            </div>
+            <div class="btn mint" style="width:100%;font-size:14px;">Go to my Dashboard 🚀</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- EPIC 2: Dashboard + Navigation -->
+<div class="section-label">Epic 2 — Dashboard &amp; Navigation</div>
+<div class="grid">
+
+  <!-- S5: Home Dashboard -->
+  <div class="card">
+    <div class="card-label">
+      <h2>5. Home Dashboard</h2>
+      <div class="badge" style="background:#e9f0ff;color:#1751b7;">Hub</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:00</span><span>Wi-Fi</span></div>
+          <div class="tb">
+            <div><div class="tb sub">Good morning ☀️</div><div class="tb brand">Yuki</div></div>
+            <div style="display:flex;gap:6px;">
+              <div class="ico">🔔<span class="notif">3</span></div>
+              <div class="av" style="width:30px;height:30px;border-radius:10px;"></div>
+            </div>
+          </div>
+          <div class="inner" style="gap:11px;">
+            <div class="hero" style="background:linear-gradient(135deg,#002F6C,#3b8ef8);">
+              <h3>Welcome to Week 1 🎓</h3>
+              <p>You have 3 pending admin tasks and 2 events this week.</p>
+              <div style="margin-top:10px;background:rgba(255,255,255,.15);border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:8px;">
+                <div style="flex:1;height:6px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;"><span style="display:block;width:60%;height:100%;background:white;border-radius:999px;"></span></div>
+                <div style="font-size:10px;color:rgba(255,255,255,.85);">6/10 steps</div>
+              </div>
+            </div>
+            <div class="tiles">
+              <div class="tile"><div class="tile-emoji">🗺️</div><div class="tile-name">Campus map</div><div class="tile-sub">Find rooms</div><div class="tile-dot" style="background:#22c996;"></div></div>
+              <div class="tile"><div class="tile-emoji">📅</div><div class="tile-name">Schedule</div><div class="tile-sub">3 classes today</div><div class="tile-dot" style="background:#3b8ef8;"></div></div>
+              <div class="tile"><div class="tile-emoji">🤝</div><div class="tile-name">Buddy</div><div class="tile-sub">1 new message</div><div class="tile-dot" style="background:#ff6b6b;"></div></div>
+              <div class="tile"><div class="tile-emoji">✅</div><div class="tile-name">Checklist</div><div class="tile-sub">3 tasks left</div><div class="tile-dot" style="background:#ffb800;"></div></div>
+            </div>
+            <div class="scard" style="display:flex;align-items:center;gap:10px;">
+              <div style="font-size:22px;">🎟️</div>
+              <div><div style="font-size:11px;font-weight:700;">Tonight: International Welcome Night</div><div style="font-size:10px;color:var(--muted);">19:00 · Student Lounge</div></div>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="bni on"><div class="bni-ico">🏠</div>Home</div>
+            <div class="bni"><div class="bni-ico">🗺️</div>Map</div>
+            <div class="bni"><div class="bni-ico">📅</div>Events</div>
+            <div class="bni"><div class="bni-ico">💬</div>Chat</div>
+            <div class="bni"><div class="bni-ico">👤</div>Me</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6: Campus Map -->
+  <div class="card">
+    <div class="card-label">
+      <h2>6. Campus Map</h2>
+      <div class="badge" style="background:#e6faf4;color:#0fa575;">Navigation</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:05</span><span>GPS 📍</span></div>
+          <div class="tb">
+            <div class="tb brand">Campus map</div>
+            <div class="chip mint">Paris ▾</div>
+          </div>
+          <div class="inner" style="padding:10px 10px;">
+            <div class="input-bar"><span>🔍  Search room, building…</span></div>
+            <div class="map">
+              <div class="mline" style="top:28px;left:16px;width:188px;height:16px;opacity:.5;"></div>
+              <div class="mline" style="top:54px;left:42px;width:16px;height:100px;opacity:.5;"></div>
+              <div class="mline" style="top:100px;left:58px;width:148px;height:16px;opacity:.5;"></div>
+              <div class="mline" style="top:136px;left:100px;width:16px;height:48px;opacity:.5;"></div>
+              <div class="mline" style="top:170px;left:16px;width:196px;height:12px;opacity:.5;"></div>
+              <!-- You are here pulse -->
+              <div class="mpulse" style="width:36px;height:36px;top:90px;left:90px;margin-top:-18px;margin-left:-18px;"></div>
+              <div class="mpin" style="width:14px;height:14px;top:82px;left:82px;background:#3b8ef8;"></div>
+              <div class="mpin" style="width:14px;height:14px;top:44px;left:152px;background:var(--coral);"></div>
+              <div class="mpin" style="width:14px;height:14px;top:152px;left:168px;background:var(--mint);"></div>
+              <div style="position:absolute;top:6px;left:8px;font-size:9px;font-weight:700;color:#4a6fa5;opacity:.7;">CAMPUS PLAN</div>
+            </div>
+            <div class="chips"><div class="chip on">All</div><div class="chip">Classrooms</div><div class="chip">Offices</div><div class="chip">Services</div></div>
+            <div class="lst">
+              <div class="li"><div class="li-ico" style="background:#e9f0ff;">🏫</div><div class="li-text"><b>A-204 · Marketing</b><small>2nd floor · 5 min walk</small></div><div class="btn soft" style="padding:5px 10px;font-size:10px;">Go</div></div>
+              <div class="li"><div class="li-ico" style="background:#fef8e6;">📋</div><div class="li-text"><b>Admissions Office</b><small>Ground floor · Open</small></div><div class="btn soft" style="padding:5px 10px;font-size:10px;">Go</div></div>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="bni"><div class="bni-ico">🏠</div>Home</div>
+            <div class="bni on"><div class="bni-ico">🗺️</div>Map</div>
+            <div class="bni"><div class="bni-ico">📅</div>Events</div>
+            <div class="bni"><div class="bni-ico">💬</div>Chat</div>
+            <div class="bni"><div class="bni-ico">👤</div>Me</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- EPIC 3: Academic -->
+<div class="section-label">Epic 3 — Academic Schedule &amp; Management</div>
+<div class="grid">
+
+  <!-- S7: Schedule -->
+  <div class="card">
+    <div class="card-label">
+      <h2>7. My Schedule</h2>
+      <div class="badge" style="background:#e9f0ff;color:#1751b7;">Academic</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:10</span><span>100%</span></div>
+          <div class="tb"><div class="tb brand">My schedule</div><div class="ico">➕</div></div>
+          <div class="inner">
+            <div class="chips">
+              <div class="chip on">Mon</div><div class="chip">Tue</div><div class="chip">Wed</div><div class="chip">Thu</div><div class="chip">Fri</div>
+            </div>
+            <div class="lst">
+              <div class="li" style="border-left:3px solid var(--sky);">
+                <div class="li-ico" style="background:#e9f0ff;">📚</div>
+                <div class="li-text"><b>Strategic Management</b><small>08:30 · Room A-204 · Prof. Martin</small></div>
+              </div>
+              <div class="li" style="border-left:3px solid var(--mint);">
+                <div class="li-ico" style="background:#e6faf4;">💰</div>
+                <div class="li-text"><b>Corporate Finance</b><small>11:00 · Room B-112 · Prof. Laurent</small></div>
+              </div>
+              <div class="li" style="border-left:3px solid var(--gold);">
+                <div class="li-ico" style="background:#fff8e0;">🇫🇷</div>
+                <div class="li-text"><b>French Workshop</b><small>14:00 · Welcome Center · Optional</small></div>
+              </div>
+            </div>
+            <div class="scard" style="background:#fff8e0;border-color:#fde58a;">
+              <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:14px;">⏰</span><div><b style="font-size:11px;">Deadline approaching</b><div style="font-size:10px;color:var(--muted);">Assignment 1 · Friday · Local time shown</div></div></div>
+            </div>
+            <div class="scard">
+              <div class="st">Exchange credit equivalence</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:4px;">Strategic Mgmt → 4 ECTS / Corp. Finance → 4 ECTS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- EPIC 4: Buddy -->
+<div class="section-label">Epic 4 — Buddy &amp; Mentor System</div>
+<div class="grid">
+
+  <!-- S8: Buddy Profile -->
+  <div class="card">
+    <div class="card-label">
+      <h2>8. Buddy Profile</h2>
+      <div class="badge" style="background:#f2eeff;color:#6040a0;">Buddy</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:15</span><span>100%</span></div>
+          <div class="tb"><div class="tb brand">My buddy</div><div class="ico">⋯</div></div>
+          <div class="inner">
+            <div class="hero" style="background:linear-gradient(135deg,#7c5cbf,#c084f5);">
+              <div class="prow" style="gap:12px;align-items:flex-start;">
+                <div class="av big mint" style="background:linear-gradient(135deg,#c084f5,#7c5cbf);"></div>
+                <div>
+                  <div style="font-size:16px;font-weight:800;color:white;">Amara Diallo</div>
+                  <div style="font-size:10px;color:rgba(255,255,255,.8);margin-top:3px;">MSc Marketing · Year 2</div>
+                  <div style="font-size:10px;color:rgba(255,255,255,.8);">Paris La Défense</div>
+                  <div class="chips" style="margin-top:8px;"><div class="chip" style="background:rgba(255,255,255,.2);color:white;border-color:rgba(255,255,255,.3);font-size:9px;">🇸🇳 Senegal</div><div class="chip" style="background:rgba(255,255,255,.2);color:white;border-color:rgba(255,255,255,.3);font-size:9px;">🗣️ FR / EN</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <div class="btn blue">💬 Chat</div>
+              <div class="btn soft">📅 Meetup</div>
+            </div>
+            <div class="scard">
+              <div class="st">Upcoming meetup</div>
+              <div class="li" style="margin-top:8px;padding:8px 0;border:none;border-bottom:1px solid var(--line);">
+                <div class="li-ico" style="background:#e6faf4;">☕</div>
+                <div class="li-text"><b>Admin documents help</b><small>Tomorrow 14:00 · Library</small></div>
+              </div>
+              <div class="li" style="padding:8px 0;border:none;">
+                <div class="li-ico" style="background:#fef0e8;">🍕</div>
+                <div class="li-text"><b>Campus lunch tour</b><small>Completed ✓</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S9: Chat -->
+  <div class="card">
+    <div class="card-label">
+      <h2>9. In-App Chat</h2>
+      <div class="badge" style="background:#f2eeff;color:#6040a0;">Messaging</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:16</span><span>100%</span></div>
+          <div class="tb">
+            <div class="prow">
+              <div class="av mint" style="width:28px;height:28px;border-radius:10px;"></div>
+              <div><div style="font-size:12px;font-weight:700;">Amara</div><div style="font-size:9px;color:#22c996;">● Online</div></div>
+            </div>
+            <div class="ico">📞</div>
+          </div>
+          <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:10px;overflow:hidden;">
+            <div class="msg-area">
+              <div class="msg">Hey Yuki! Welcome to Paris 🎉 I'm so happy to be your buddy this semester.</div>
+              <div class="msg me">Thank you Amara! I'm a bit overwhelmed 😅 Where should I start?</div>
+              <div class="msg">Don't worry! First: activate your student card at the Welcome Desk. I'll come with you!</div>
+              <div class="msg me">That would be amazing 🙏 What time works for you?</div>
+              <div class="msg">How about 2pm today near the main entrance? ☀️</div>
+            </div>
+            <div class="input-bar"><span>Message Amara…</span><span style="background:var(--blue);color:white;border-radius:999px;padding:5px 10px;font-size:11px;">➤</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- EPIC 7: Practical Life -->
+<div class="section-label">Epic 5 — Arrival Checklist &amp; Practical Life</div>
+<div class="grid">
+
+  <!-- S10: Arrival Checklist -->
+  <div class="card">
+    <div class="card-label">
+      <h2>10. Arrival Checklist</h2>
+      <div class="badge" style="background:#fffae6;color:#c27a00;">Admin</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:20</span><span>100%</span></div>
+          <div class="tb"><div class="tb brand">Arrival checklist</div><div class="chip gold">6/10</div></div>
+          <div class="inner">
+            <div class="hero" style="background:linear-gradient(135deg,#ffb800,#ff9a62);">
+              <div style="font-size:20px;margin-bottom:6px;">📋</div>
+              <h3>Don't miss a step</h3>
+              <p>Complete these tasks to be fully settled before classes start.</p>
+              <div style="margin-top:10px;background:rgba(255,255,255,.2);border-radius:10px;padding:7px 10px;">
+                <div style="display:flex;justify-content:space-between;font-size:10px;color:white;margin-bottom:4px;"><span>Overall progress</span><span>60%</span></div>
+                <div class="prog"><span style="width:60%;background:white;"></span></div>
+              </div>
+            </div>
+            <div class="lst">
+              <div class="li"><div class="cb done">✓</div><div class="li-text"><b>Upload student ID</b><small>Completed</small></div></div>
+              <div class="li"><div class="cb done">✓</div><div class="li-text"><b>Activate student card</b><small>Completed</small></div></div>
+              <div class="li"><div class="cb"></div><div class="li-text"><b>Open French bank account</b><small>Due in 2 days · High priority</small></div><div style="width:8px;height:8px;border-radius:999px;background:var(--coral);"></div></div>
+              <div class="li"><div class="cb"></div><div class="li-text"><b>Register health insurance</b><small>CAF / CPAM</small></div></div>
+              <div class="li"><div class="cb"></div><div class="li-text"><b>Confirm housing contract</b><small></small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S11: City Guide -->
+  <div class="card">
+    <div class="card-label">
+      <h2>11. City Guide</h2>
+      <div class="badge" style="background:#fff0e6;color:#c05000;">Practical</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:24</span><span>100%</span></div>
+          <div class="tb"><div class="tb brand">City guide</div><div class="ico">🔍</div></div>
+          <div class="inner">
+            <div class="hero" style="background:linear-gradient(135deg,#ff9a62,#ffb800);">
+              <div style="font-size:20px;margin-bottom:6px;">🗼</div>
+              <h3>Living in Paris</h3>
+              <p>Everything you need to get around, eat well, and stay healthy near campus.</p>
+            </div>
+            <div class="lst">
+              <div class="city-card"><span style="font-size:22px;">🚇</span><div><b style="font-size:12px;">Public transport guide</b><div style="font-size:10px;color:var(--muted);">RER A, Metro line 1, Bus lines</div></div></div>
+              <div class="city-card"><span style="font-size:22px;">🍜</span><div><b style="font-size:12px;">Affordable restaurants</b><div style="font-size:10px;color:var(--muted);">12 spots near La Défense</div></div></div>
+              <div class="city-card"><span style="font-size:22px;">🏥</span><div><b style="font-size:12px;">Health &amp; pharmacies</b><div style="font-size:10px;color:var(--muted);">Nearest doctors &amp; hospitals</div></div></div>
+              <div class="city-card"><span style="font-size:22px;">🆘</span><div><b style="font-size:12px;">Emergency contacts</b><div style="font-size:10px;color:var(--muted);">Campus security · SAMU · Police</div></div></div>
+            </div>
+            <div class="scard" style="background:#f2eeff;border-color:#c9b6f0;">
+              <div style="font-size:11px;font-weight:700;margin-bottom:4px;">🇫🇷 French mini-guide</div>
+              <div style="font-size:10px;color:var(--muted);">"Où est la salle A204?" → "Where is room A204?"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- EPIC 5+6: Social & Events -->
+<div class="section-label">Epic 6 — Social, Events &amp; Community</div>
+<div class="grid">
+
+  <!-- S12: Events Calendar -->
+  <div class="card">
+    <div class="card-label">
+      <h2>12. Events Calendar</h2>
+      <div class="badge" style="background:#e6faf4;color:#0fa575;">Events</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:30</span><span>100%</span></div>
+          <div class="tb"><div class="tb brand">Events</div><div class="ico">➕</div></div>
+          <div class="inner">
+            <div class="chips">
+              <div class="chip on">All</div><div class="chip">Academic</div><div class="chip">Social</div><div class="chip">Sports</div><div class="chip">Cultural</div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">
+              <div style="text-align:center;font-size:9px;color:var(--muted);padding:4px 0;">M</div><div style="text-align:center;font-size:9px;color:var(--muted);">T</div><div style="text-align:center;font-size:9px;color:var(--muted);">W</div><div style="text-align:center;font-size:9px;color:var(--muted);">T</div><div style="text-align:center;font-size:9px;color:var(--muted);">F</div><div style="text-align:center;font-size:9px;color:var(--muted);">S</div><div style="text-align:center;font-size:9px;color:var(--muted);">S</div>
+              <div style="text-align:center;font-size:10px;padding:6px 2px;border-radius:8px;background:white;border:1px solid var(--line);">12</div>
+              <div style="text-align:center;font-size:10px;padding:6px 2px;border-radius:8px;background:white;border:1px solid var(--line);">13</div>
+              <div style="text-align:center;font-size:10px;padding:6px 2px;border-radius:8px;background:var(--blue);color:white;border:none;font-weight:700;">14</div>
+              <div style="text-align:center;font-size:10px;padding:6px 2px;border-radius:8px;background:white;border:1px solid var(--line);">15</div>
+              <div style="text-align:center;font-size:10px;padding:6px 2px;border-radius:8px;background:white;border:1px solid var(--line);position:relative;">16<span style="position:absolute;top:2px;right:2px;width:5px;height:5px;border-radius:999px;background:var(--coral);"></span></div>
+              <div style="text-align:center;font-size:10px;padding:6px 2px;border-radius:8px;background:white;border:1px solid var(--line);">17</div>
+              <div style="text-align:center;font-size:10px;padding:6px 2px;border-radius:8px;background:white;border:1px solid var(--line);">18</div>
+            </div>
+            <div class="lst">
+              <div class="li" style="background:#e9f0ff;border-color:#c5d4f8;align-items:flex-start;flex-direction:column;gap:6px;">
+                <div style="display:flex;gap:8px;align-items:center;width:100%;"><div class="li-ico" style="background:var(--blue);">🎉</div><div class="li-text"><b>International Welcome Night</b><small>Today · 19:00 · Student Lounge</small></div></div>
+                <div class="btn blue" style="width:100%;padding:7px;font-size:11px;">Register now</div>
+              </div>
+              <div class="li"><div class="li-ico" style="background:#e6faf4;">📚</div><div class="li-text"><b>Library Orientation Tour</b><small>Friday · 11:00</small></div><div class="btn soft" style="padding:5px 10px;font-size:10px;">Register</div></div>
+              <div class="li"><div class="li-ico" style="background:#fff8e0;">⚽</div><div class="li-text"><b>Football try-outs</b><small>Saturday · 10:00</small></div><div class="btn soft" style="padding:5px 10px;font-size:10px;">Register</div></div>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="bni"><div class="bni-ico">🏠</div>Home</div>
+            <div class="bni"><div class="bni-ico">🗺️</div>Map</div>
+            <div class="bni on"><div class="bni-ico">📅</div>Events</div>
+            <div class="bni"><div class="bni-ico">💬</div>Chat</div>
+            <div class="bni"><div class="bni-ico">👤</div>Me</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S13: Event Detail -->
+  <div class="card">
+    <div class="card-label">
+      <h2>13. Event Detail</h2>
+      <div class="badge" style="background:#e6faf4;color:#0fa575;">Events</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:31</span><span>100%</span></div>
+          <div class="inner" style="gap:10px;">
+            <div class="hero" style="background:linear-gradient(135deg,#3b8ef8,#22c996);padding:20px 16px;">
+              <div style="font-size:28px;text-align:center;margin-bottom:10px;">🎉</div>
+              <h3 style="text-align:center;font-size:16px;">International Welcome Night</h3>
+              <div style="text-align:center;font-size:11px;opacity:.85;margin-top:6px;">Thursday · 19:00 → 23:00</div>
+            </div>
+            <div class="lst">
+              <div class="li"><div class="li-ico" style="background:#e9f0ff;">📍</div><div class="li-text"><b>Student Lounge</b><small>Ground floor, Building A</small></div></div>
+              <div class="li"><div class="li-ico" style="background:#e6faf4;">👥</div><div class="li-text"><b>48 students registered</b><small>15 spots remaining</small></div></div>
+              <div class="li"><div class="li-ico" style="background:#fff8e0;">🏷️</div><div class="li-text"><b>Social · International</b><small>All students welcome</small></div></div>
+            </div>
+            <div class="scard"><div class="st">About this event</div><div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5;">Meet other new students, enjoy food from around the world, and connect with your buddy for the first time in person.</div></div>
+            <div class="btn mint" style="font-size:13px;">✓ Register for this event</div>
+            <div class="btn">← Back to calendar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S14: Clubs Directory -->
+  <div class="card">
+    <div class="card-label">
+      <h2>14. Clubs Directory</h2>
+      <div class="badge" style="background:#e9f0ff;color:#1751b7;">Community</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:35</span><span>100%</span></div>
+          <div class="tb"><div class="tb brand">Clubs</div><div class="ico">🔍</div></div>
+          <div class="inner">
+            <div class="input-bar"><span>🔍  Search clubs or interests…</span></div>
+            <div class="chips">
+              <div class="chip on">All</div><div class="chip">Business</div><div class="chip">Culture</div><div class="chip">Sports</div><div class="chip">Art</div>
+            </div>
+            <div class="lst">
+              <div class="li"><div class="li-ico" style="background:#e9f0ff;font-size:18px;">💼</div><div class="li-text"><b>IESEG Finance Club</b><small>Career talks · 120 members</small></div><div class="btn blue" style="padding:5px 10px;font-size:10px;">Join</div></div>
+              <div class="li"><div class="li-ico" style="background:#fef0e8;font-size:18px;">🌍</div><div class="li-text"><b>International Students Society</b><small>Cultural events · 89 members</small></div><div class="btn blue" style="padding:5px 10px;font-size:10px;">Join</div></div>
+              <div class="li"><div class="li-ico" style="background:#e6faf4;font-size:18px;">⚽</div><div class="li-text"><b>Basketball Club</b><small>Twice a week · Open level</small></div><div class="btn soft" style="padding:5px 10px;font-size:10px;">View</div></div>
+              <div class="li"><div class="li-ico" style="background:#f2eeff;font-size:18px;">🎭</div><div class="li-text"><b>Theater &amp; Drama</b><small>Beginners welcome</small></div><div class="btn soft" style="padding:5px 10px;font-size:10px;">View</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S15: Social Feed -->
+  <div class="card">
+    <div class="card-label">
+      <h2>15. Social Feed</h2>
+      <div class="badge" style="background:#e9f0ff;color:#1751b7;">Community</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:40</span><span>100%</span></div>
+          <div class="tb"><div class="tb brand">Campus feed</div><div class="ico">✍️</div></div>
+          <div class="inner" style="gap:8px;">
+            <div class="fpost">
+              <div class="prow"><div class="av coral" style="width:28px;height:28px;border-radius:9px;"></div><div class="pinfo"><b>Carlos R.</b><small>Exchange student · 2h ago</small></div></div>
+              <div class="ftitle">Anyone know the best spot to get a SIM card near La Défense? 📱</div>
+              <div class="fmeta"><div class="chip mint" style="font-size:9px;">Practical</div><div style="font-size:10px;color:var(--muted);">💬 7 replies</div></div>
+            </div>
+            <div class="fpost" style="background:#e9f0ff;border-color:#c5d4f8;">
+              <div class="prow"><div class="av" style="width:28px;height:28px;border-radius:9px;"></div><div class="pinfo"><b>Théo M.</b><small>Domestic student · 4h ago</small></div></div>
+              <div class="ftitle">The library has amazing group study rooms 📚 Book early through the app!</div>
+              <div class="fmeta"><div class="chip on" style="font-size:9px;padding:3px 8px;">Campus tip</div><div style="font-size:10px;color:var(--muted);">❤️ 24 · 💬 3</div></div>
+            </div>
+            <div class="fpost">
+              <div class="prow"><div class="av mint" style="width:28px;height:28px;border-radius:9px;"></div><div class="pinfo"><b>Amara D.</b><small>Buddy/Mentor · 5h ago</small></div></div>
+              <div class="ftitle">Welcome to all new students! I'm hosting a coffee meetup tomorrow 10am ☕</div>
+              <div class="fmeta"><div class="chip" style="font-size:9px;">Social</div><div style="font-size:10px;color:var(--muted);">❤️ 41 · 💬 12</div></div>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="bni"><div class="bni-ico">🏠</div>Home</div>
+            <div class="bni"><div class="bni-ico">🗺️</div>Map</div>
+            <div class="bni"><div class="bni-ico">📅</div>Events</div>
+            <div class="bni on"><div class="bni-ico">💬</div>Feed</div>
+            <div class="bni"><div class="bni-ico">👤</div>Me</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S16: Forum -->
+  <div class="card">
+    <div class="card-label">
+      <h2>16. Community Forum</h2>
+      <div class="badge" style="background:#e9f0ff;color:#1751b7;">Forum</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:45</span><span>100%</span></div>
+          <div class="tb"><div class="tb brand">Forum</div><div class="ico">➕</div></div>
+          <div class="inner" style="gap:8px;">
+            <div class="input-bar"><span>🔍  Search questions…</span></div>
+            <div class="chips"><div class="chip on">All</div><div class="chip">Admin</div><div class="chip">Exchange</div><div class="chip">Housing</div></div>
+            <div class="fpost">
+              <div class="ftitle">🏦 Where to open a student bank account near campus?</div>
+              <div class="fmeta"><div style="font-size:10px;color:var(--muted);">💬 12 replies · Pinned</div><div class="chip mint" style="font-size:9px;">Answered ✓</div></div>
+            </div>
+            <div class="fpost">
+              <div class="ftitle">🍽️ Best affordable lunch spots in La Défense?</div>
+              <div class="fmeta"><div style="font-size:10px;color:var(--muted);">💬 8 replies</div><div class="chip gold" style="font-size:9px;background:#fff8e0;color:#c27a00;border-color:#fde58a;">Food</div></div>
+            </div>
+            <div class="fpost">
+              <div class="ftitle">🎓 How does credit validation work for exchange students?</div>
+              <div class="fmeta"><div style="font-size:10px;color:var(--muted);">💬 5 replies</div><div class="chip purple" style="font-size:9px;">Exchange</div></div>
+            </div>
+            <div class="input-bar"><span>Ask a question or share a tip…</span><span style="font-size:11px;font-weight:700;color:var(--blue);">Post</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Settings / Profile -->
+<div class="section-label">Profile &amp; Settings</div>
+<div class="grid">
+
+  <!-- S17: Notifications -->
+  <div class="card">
+    <div class="card-label">
+      <h2>17. Notifications</h2>
+      <div class="badge" style="background:#fff0f0;color:#e04545;">Inbox</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:48</span><span>100%</span></div>
+          <div class="tb"><div class="tb brand">Notifications</div><div class="chip coral" style="background:#fff0f0;color:#e04545;border-color:#ffc7c7;">3 new</div></div>
+          <div class="inner" style="gap:8px;">
+            <div class="li" style="background:#e9f0ff;border-color:#c5d4f8;align-items:flex-start;gap:10px;">
+              <div style="font-size:18px;margin-top:2px;">🤝</div>
+              <div><b style="font-size:12px;">Buddy message from Amara</b><div style="font-size:10px;color:var(--muted);margin-top:3px;">"How about 2pm today near the main entrance? ☀️"</div><div style="font-size:9px;color:var(--sky);margin-top:4px;">2 minutes ago</div></div>
+            </div>
+            <div class="li" style="background:#fffae6;border-color:#fde58a;align-items:flex-start;gap:10px;">
+              <div style="font-size:18px;margin-top:2px;">⏰</div>
+              <div><b style="font-size:12px;">Deadline reminder</b><div style="font-size:10px;color:var(--muted);margin-top:3px;">Assignment 1 due in 2 days — Corporate Finance</div><div style="font-size:9px;color:var(--gold);margin-top:4px;">30 minutes ago</div></div>
+            </div>
+            <div class="li" style="align-items:flex-start;gap:10px;">
+              <div style="font-size:18px;margin-top:2px;">🎉</div>
+              <div><b style="font-size:12px;">Event reminder</b><div style="font-size:10px;color:var(--muted);margin-top:3px;">International Welcome Night starts in 8 hours!</div><div style="font-size:9px;color:var(--muted);margin-top:4px;">1 hour ago</div></div>
+            </div>
+            <div class="li" style="align-items:flex-start;gap:10px;">
+              <div style="font-size:18px;margin-top:2px;">📋</div>
+              <div><b style="font-size:12px;">Weekly digest ready</b><div style="font-size:10px;color:var(--muted);margin-top:3px;">Your integration tips for the week are in!</div><div style="font-size:9px;color:var(--muted);margin-top:4px;">This morning</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S18: Settings -->
+  <div class="card">
+    <div class="card-label">
+      <h2>18. Settings &amp; Profile</h2>
+      <div class="badge" style="background:#e9f0ff;color:#1751b7;">Profile</div>
+    </div>
+    <div class="card-body">
+      <div class="phone">
+        <div class="screen">
+          <div class="sb"><span>10:50</span><span>100%</span></div>
+          <div class="tb"><div class="tb brand">My profile</div><div class="ico">✏️</div></div>
+          <div class="inner">
+            <div class="hero" style="background:linear-gradient(135deg,#002F6C,#7c5cbf);padding:16px;display:flex;gap:12px;align-items:center;">
+              <div class="av big" style="background:linear-gradient(135deg,#aac8ff,#7c9ff5);"></div>
+              <div>
+                <div style="font-size:16px;font-weight:800;color:white;">Yuki Tanaka</div>
+                <div style="font-size:10px;color:rgba(255,255,255,.8);margin-top:3px;">MSc International Business</div>
+                <div style="font-size:10px;color:rgba(255,255,255,.8);">📍 Paris La Défense · 🇯🇵 Japan</div>
+              </div>
+            </div>
+            <div class="st">Preferences</div>
+            <div class="lst">
+              <div class="set-row"><span>🌐 Language</span><div class="chips"><div class="chip on" style="padding:4px 9px;font-size:10px;">EN</div><div class="chip" style="padding:4px 9px;font-size:10px;">FR</div></div></div>
+              <div class="set-row"><span>🔔 Push notifications</span><div class="toggle"></div></div>
+              <div class="set-row"><span>📅 Schedule reminders</span><div class="toggle"></div></div>
+              <div class="set-row"><span>✏️ Edit profile</span><span style="color:var(--muted);font-size:13px;">›</span></div>
+              <div class="set-row"><span>🆘 Emergency contacts</span><span style="color:var(--muted);font-size:13px;">›</span></div>
+            </div>
+            <div class="btn" style="color:var(--coral);border-color:#ffc7c7;font-size:12px;">Log out</div>
+          </div>
+          <div class="bnav">
+            <div class="bni"><div class="bni-ico">🏠</div>Home</div>
+            <div class="bni"><div class="bni-ico">🗺️</div>Map</div>
+            <div class="bni"><div class="bni-ico">📅</div>Events</div>
+            <div class="bni"><div class="bni-ico">💬</div>Chat</div>
+            <div class="bni on"><div class="bni-ico">👤</div>Me</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="foot" style="max-width:1600px;margin:40px auto 0;padding:24px 32px 0;border-top:1px solid #dde5f7;color:#6b7a9e;font-size:13px;line-height:1.6;">
+  <b>Figma build instructions:</b> Create one mobile frame (390 × 844px) per screen in this order. Use Auto Layout for all card lists, button rows, and navigation bars. Link interactive elements (Sign up, Continue, Chat, Register, Join, bottom nav tabs) using Prototype mode to make the flow clickable. Apply IESEG brand blue #002F6C as the primary accent, with the gradient pairs shown on each hero section. Total: 18 screens covering all 7 epics and the 42 user stories from your backlog.
+</div>
+
+</body>
+</html>
